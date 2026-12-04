@@ -1,5 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Torrent
-# Exec=transmission-add.sh %U
-Exec=qbittorrent %U

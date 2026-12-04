@@ -110,9 +110,13 @@ super + c
 super + shift + c
     clipmenu
 
-# file managers
-super + {_, shift +} v
-    {_,FM=nnn} $TERMINAL -e fm-run.sh
+# file manager
+super + v
+    $TERMINAL -e fm-run.sh
+
+# USB mount
+super + shift + v
+    thunderbird
 
 # browser
 super + b
@@ -123,9 +127,9 @@ super + shift + b; {e,d}
 super + shift + b; {a,k}
     {_,pkill } blueman-applet
 
-# mounting
-super + {_, shift +} m
-    dev-{_,un}mount.sh
+# USB mount
+super + m
+    usb-menu.sh
 
 # screenshots
 Print ; Print

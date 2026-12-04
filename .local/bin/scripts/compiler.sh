@@ -10,8 +10,9 @@ build_c_cpp() {
     cc_options+=(-Wall)
     cc_options+=(-Wextra)
     cc_options+=(-Wpedantic)
-    cc_options+=(-Wconversion)
     cc_options+=(-Werror)
+    cc_options+=(-Wconversion)
+    cc_options+=(-Wsign-conversion)
     # cc_options+=(-m32)
 
     local cpp_options=()
