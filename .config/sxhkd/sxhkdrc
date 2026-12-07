@@ -110,9 +110,13 @@ super + c
 super + shift + c
     clipmenu
 
-# file managers
-super + {_, shift +} v
-    {_,FM=nnn} $TERMINAL -e fm-run.sh
+# file manager
+super + v
+    $TERMINAL -e fm-run.sh
+
+# USB mount
+super + shift + v
+    thunderbird
 
 # browser
 super + b
@@ -137,7 +141,7 @@ alt + Print
 
 # playerctl controls
 super + {_,shift +,alt +} n
-    playerctl {play-pause,-a pause,stop} ; echo "player" > /tmp/dwmbar.fifo
+    playerctl {play-pause,stop,-a pause} ; echo "player" > /tmp/dwmbar.fifo
 super + {minus,equal}
     playerctl {previous,next} ; echo "player" > /tmp/dwmbar.fifo
 super + shift + {minus,equal}

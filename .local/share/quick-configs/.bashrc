@@ -27,8 +27,11 @@ export LESS_TERMCAP_us=$'\E[1;32m'     # begin underline
 export LESS_TERMCAP_ue=$'\E[0m'        # reset underline
 # colored GCC warnings and errors
 export GCC_COLORS='error=01;31:warning=01;35:note=01;36:caret=01;32:locus=01:quote=01'
+# iproute2: add boldness in output (ubuntu 24)
+export COLORFGBG='15;0'
 
 # shell history
+HISTFILE="$XDG_STATE_HOME/history.bash"
 export HISTIGNORE=' *'
 export HISTSIZE=1000000
 export HISTFILESIZE=$HISTSIZE
@@ -57,19 +60,14 @@ stty -ixon
 
 # prompt
 set_prompt() {
+    # square brackets -- non-printing escape sequence
+    # line overwrite itself when escape sequences not in '[]'
     local default='\[\e[39;0m\]'
     local bold='\[\e[1m\]'
-
     local blue='\[\e[34m\]'
     local magenta='\[\e[35m\]'
-    # local green='\[\e[32m\]'
-    # local red='\[\e[31m\]'
-    # local yellow='\[\e[33m\]'
-
     local symbol=$([ "$EUID" -eq 0 ] && printf '#' || printf '\$')
-
     PS1="${bold}${magenta}[\u@\h ${blue}\W${magenta}]${default}${symbol} "
-    # PS1="${bold}${red}[${yellow}\u${green}@${blue}\h ${magenta}\W${red}]${default}${symbol} "
 }
 set_prompt
 
@@ -105,7 +103,8 @@ bind 'Control-o: "lfcd\n"'
 # colors
 alias \
     ls='ls --color=auto --group-directories-first' \
-    grep='grep --color=auto'
+    grep='grep --color=auto' \
+    ip='ip --color=auto'
 
 # ls
 alias \
@@ -130,13 +129,15 @@ alias \
     mime='file --mime-type' \
     tmux='tmux -u -2' \
     ff='ffplay -autoexit -nodisp' \
-    xo='xdg-open'
+    xo='xdg-open' \
+    snc='watch -d grep -e Dirty: -e Writeback: /proc/meminfo'
 
-# files
+# quick open file
 alias \
     vv='pushd ${XDG_CONFIG_HOME}/nvim ; ${EDITOR} init.* ; popd' \
     vl='${EDITOR} ${XDG_CONFIG_HOME}/lf/lfrc' \
-    vj='${EDITOR} ${XDG_CONFIG_HOME}/shell/temp.sh' \
+    vu='${EDITOR} ${XDG_CONFIG_HOME}/user-dirs.dirs' \
+    vt='${EDITOR} ${XDG_CONFIG_HOME}/shell/temp.sh' \
     vh='${EDITOR} ${HISTFILE:-$HOME/.bash_history}' \
     vc='${EDITOR} ${HOME}/.ssh/config' \
     vb='${EDITOR} ${HOME}/.bashrc' \
@@ -149,30 +150,28 @@ cd_subdir() {
     [ -n "$2" ] && cd "$2" || return 1
 }
 
-# important dirs
+# quick cd
 alias \
-    cdc='cd_subdir ${XDG_CONFIG_HOME}' \
-    cdC='cd_subdir ${XDG_CACHE_HOME}' \
-    cds='cd_subdir ${XDG_DATA_HOME}' \
-    cdb='cd_subdir ${HOME}/.local/bin' \
-    cdj='cd_subdir ${HOME}/prj' \
-    cdv='cd ${XDG_CONFIG_HOME}/nvim' \
-    cdn='cd "$(xdg-user-dir DOCUMENTS)/notes"' \
-    cdF='cd "$(xdg-user-dir DOCUMENTS)/files"' \
-    cd_='cd $_'
-
-# mounts
-alias \
-    cdP='cd /mnt/phone' \
-    cd1='cd /mnt/usb1' \
-    cd2='cd /mnt/usb2'
+    cdb='cd_subdir "${HOME}/.local/bin"' \
+    cdc='cd_subdir "${XDG_CONFIG_HOME}"' \
+    cds='cd_subdir "${XDG_DATA_HOME}"' \
+    cdj='cd_subdir "${HOME}/prj"' \
+    cdv='cd "${XDG_CONFIG_HOME}/nvim"' \
+    cdx='cd "$(xdg-user-dir DOCUMENTS)"' \
+    cdd='cd "$(xdg-user-dir DOWNLOAD)"' \
+    cdm='cd "$(xdg-user-dir MUSIC)"' \
+    cdp='cd "$(xdg-user-dir PICTURES)"' \
+    cdV='cd "$(xdg-user-dir VIDEOS)"' \
+    cdf='cd "$(xdg-user-dir VIDEOS)/films"' \
+    cdS='cd "$(xdg-user-dir VIDEOS)/series"' \
+    cdy='cd "$(xdg-user-dir VIDEOS)/downloads"'
 
 # quick cd up
 alias \
-    .1='cd ..' \
-    .2='cd ../..' \
-    .3='cd ../../..' \
-    .4='cd ../../../..'
+    cd1='cd ..' \
+    cd2='cd ../..' \
+    cd3='cd ../../..' \
+    cd4='cd ../../../..'
 
 # cd to dir with lf
 lfcd () {
@@ -208,9 +207,11 @@ complete -F _systemctl systemctl sc ssc scu
 source ${completions}/git
 __git_complete g __git_main
 
-# cdj
-_cdj() { COMPREPLY=($(cd "$HOME/prj" || return 1 ; compgen -d "$2")) ; }
-complete -F _cdj cdj
+# completion for quick cd
+_cdb() { COMPREPLY=($(cd "${HOME}/.local/bin" || return 1; compgen -d "$2")); }; complete -F _cdb cdb
+_cdc() { COMPREPLY=($(cd "${XDG_CONFIG_HOME}" || return 1; compgen -d "$2")); }; complete -F _cdc cdc
+_cds() { COMPREPLY=($(cd "${XDG_DATA_HOME}"   || return 1; compgen -d "$2")); }; complete -F _cds cds
+_cdj() { COMPREPLY=($(cd "${HOME}/prj"        || return 1; compgen -d "$2")); }; complete -F _cdj cdj
 
 # pacman
 if command -v pacman 1>/dev/null ; then

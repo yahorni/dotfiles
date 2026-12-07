@@ -5,39 +5,28 @@ alias \
     ls='ls --color=auto --group-directories-first' \
     grep='grep --color=auto'
 
-# ls
-alias \
-    la='ls -A' \
-    ll='ls -lsh' \
-    l='ls -lAsh'
-
 # utilities
 alias \
-    v='${EDITOR}' \
-    V='${EDITOR} --clean' \
-    g='git' \
+    la='ls -A' ll='ls -lsh' l='ls -lAsh' \
+    v='${EDITOR}' V='${EDITOR} --clean' \
     sv='sudoedit' \
+    g='git' \
     sc='systemctl' \
     scu='systemctl --user' \
     ssc='sudo systemctl' \
     sa='sudo apt-get' \
-    sy='sudo yum' \
     sp='sudo pacman' \
     p3='python3' \
     cp='cp -ri' \
     mime='file --mime-type' \
-    tmux='tmux -2' \
+    tmux='tmux -u -2' \
     ff='ffplay -autoexit -nodisp' \
-    xo='xdg-open'
+    xo='xdg-open' \
+    mkl='make PREFIX="${HOME}/.local"' \
+    snc='watch -d grep -e Dirty: -e Writeback: /proc/meminfo' \
+    dg='git --git-dir="${HOME}/prj/df" --work-tree="${HOME}"'
 
-# macros
-alias \
-    dg='/usr/bin/git --git-dir="${HOME}/prj/df" --work-tree="${HOME}"' \
-    rst='reset && source ~/.bashrc && stty sane && tput cvvis' \
-    mk='make PREFIX="${HOME}/.local"' \
-    snc='watch -d grep -e Dirty: -e Writeback: /proc/meminfo'
-
-# files
+# quick open file
 alias \
     va='${EDITOR} ${XDG_CONFIG_HOME}/shell/aliases.sh' \
     vp='${EDITOR} ${XDG_CONFIG_HOME}/shell/profile.sh' \
@@ -55,10 +44,8 @@ alias \
     vh='${EDITOR} ${HISTFILE:-$HOME/.bash_history}' \
     vc='${EDITOR} ${HOME}/.ssh/config' \
     vb='${EDITOR} ${HOME}/.bashrc' \
-    vw='${EDITOR} "$(xdg-user-dir PROJECTS)/dwm/config.h"' \
     vg='${EDITOR} .gitignore' \
     v_='${EDITOR} $_'
-
 
 # cd in subdirectories
 cd_subdir() {
@@ -66,22 +53,15 @@ cd_subdir() {
     [ -n "$2" ] && cd "$2" || return 1
 }
 
-# important dirs (function to support completions in zsh)
+# important dirs (using function for zsh completions)
+cdb() { cd_subdir "${HOME}/.local/bin" "${1:-}"; }
 cdc() { cd_subdir "${XDG_CONFIG_HOME}" "${1:-}"; }
-cdh() { cd_subdir "${XDG_CACHE_HOME}"  "${1:-}"; }
 cds() { cd_subdir "${XDG_DATA_HOME}"   "${1:-}"; }
 cdj() { cd_subdir "${HOME}/prj"        "${1:-}"; }
 
-# important dirs
+# quick cd to dirs
 alias \
-    cdb='cd "${HOME}/.local/bin"' \
     cdv='cd "${XDG_CONFIG_HOME}/nvim"' \
-    cdn='cd "$(xdg-user-dir DOCUMENTS)/notes"' \
-    cdF='cd "$(xdg-user-dir DOCUMENTS)/files"' \
-    cd_='cd $_'
-
-# xdg dirs
-alias \
     cdx='cd "$(xdg-user-dir DOCUMENTS)"' \
     cdd='cd "$(xdg-user-dir DOWNLOAD)"' \
     cdm='cd "$(xdg-user-dir MUSIC)"' \
@@ -93,10 +73,10 @@ alias \
 
 # quick cd up
 alias \
-    .1='cd ..' \
-    .2='cd ../..' \
-    .3='cd ../../..' \
-    .4='cd ../../../..'
+    cd1='cd ..' \
+    cd2='cd ../..' \
+    cd3='cd ../../..' \
+    cd4='cd ../../../..'
 
 # cd to dir with lf
 lfcd () {
@@ -114,18 +94,4 @@ scr() {
     bindir="$HOME/.local/bin/scripts"
     file="$(cd "$bindir" || return 1 ; find . -type f | fzf)"
     [ -n "$file" ] && $EDITOR "$bindir/$file"
-}
-
-# diff-so-fancy on non-git files
-dsf() {
-    git diff --no-index --color=never -- "$1" "$2" | \
-    awk '
-      BEGIN { skip = 0 }
-      /^diff --git / {
-        skip = ($3 ~ /[\/]\.git([\/]|$)/ || $4 ~ /[\/]\.git([\/]|$)/) ? 1 : 0
-      }
-      skip { next }
-      { print }
-    ' | \
-    diff-so-fancy
 }

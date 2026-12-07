@@ -16,9 +16,11 @@ __git_complete g __git_main
 # bare repo alias
 __git_complete dg __git_main
 
-# cdj
-_cdj() { COMPREPLY=($(cd "$HOME/prj" || return 1 ; compgen -d "$2")) ; }
-complete -F _cdj cdj
+# completion for quick cd
+_cdb() { COMPREPLY=($(cd "${HOME}/.local/bin" || return 1; compgen -d "$2")); }; complete -F _cdb cdb
+_cdc() { COMPREPLY=($(cd "${XDG_CONFIG_HOME}" || return 1; compgen -d "$2")); }; complete -F _cdc cdc
+_cds() { COMPREPLY=($(cd "${XDG_DATA_HOME}"   || return 1; compgen -d "$2")); }; complete -F _cds cds
+_cdj() { COMPREPLY=($(cd "${HOME}/prj"        || return 1; compgen -d "$2")); }; complete -F _cdj cdj
 
 # pacman
 if command -v pacman 1>/dev/null ; then

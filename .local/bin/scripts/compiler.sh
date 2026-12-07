@@ -11,6 +11,7 @@ build_c_cpp() {
     cc_options+=(-Wextra)
     cc_options+=(-Wpedantic)
     cc_options+=(-Wconversion)
+    cc_options+=(-Wsign-conversion)
     cc_options+=(-Werror)
     # cc_options+=(-m32)
 
