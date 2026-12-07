@@ -1,9 +1,7 @@
 /:/
-1:/mnt/usb1
-2:/mnt/usb2
 C:~/.cache
 F:~/dox/files
-P:/mnt/phone
+M:/run/media
 S:~/vid/series
 V:~/vid
 b:~/.local/bin

@@ -91,12 +91,6 @@ alias \
     cdS='cd "$(xdg-user-dir VIDEOS)/series"' \
     cdy='cd "$(xdg-user-dir VIDEOS)/downloads"'
 
-# mounts
-alias \
-    cdP='cd /mnt/phone' \
-    cd1='cd /mnt/usb1' \
-    cd2='cd /mnt/usb2'
-
 # quick cd up
 alias \
     .1='cd ..' \

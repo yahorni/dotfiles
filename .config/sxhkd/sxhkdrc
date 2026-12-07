@@ -123,9 +123,9 @@ super + shift + b; {e,d}
 super + shift + b; {a,k}
     {_,pkill } blueman-applet
 
-# mounting
-super + {_, shift +} m
-    dev-{_,un}mount.sh
+# USB mount
+super + m
+    usb-menu.sh
 
 # screenshots
 Print ; Print
