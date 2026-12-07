@@ -1,4 +1,4 @@
 [Desktop Entry]
 Type=Application
 Name=Inline player
-Exec=st -e mpv --no-video %u
+Exec=st -e mpv --no-audio-display %U

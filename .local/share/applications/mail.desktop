@@ -1,4 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Mail TUI Client
-Exec=st -e neomutt %u
